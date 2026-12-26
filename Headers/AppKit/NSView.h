@@ -201,6 +201,7 @@ PACKAGE_SCOPE
   NSAppearance* _appearance;
   NSUserInterfaceItemIdentifier _identifier;
   NSMutableArray *_layoutGuides;
+  BOOL _draws_outside_bounds;
 
 }
 
@@ -394,6 +395,10 @@ PACKAGE_SCOPE
 #endif
 #if OS_API_VERSION(MAC_OS_X_VERSION_10_3, GS_API_LATEST)
 - (BOOL) wantsDefaultClipping;
+#if OS_API_VERSION(MAC_OS_VERSION_14_0, GS_API_LATEST)
+- (BOOL) clipsToBounds;
+- (void) setClipsToBounds: (BOOL)flag;
+#endif
 - (BOOL) needsToDrawRect: (NSRect)aRect;
 - (void) getRectsBeingDrawn: (const NSRect **)rects count: (NSInteger *)count;
 
