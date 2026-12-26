@@ -1,0 +1,15 @@
+name: probe
+on: push
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: linked against current SDK
+        run: clang -fobjc-arc -framework Cocoa probe.m -o probe && ./probe
+      - name: linked as if against the 13.0 SDK
+        run: clang -fobjc-arc -framework Cocoa -Wl,-platform_version,macos,11.0,13.0 probe.m -o probe13 && ./probe13
